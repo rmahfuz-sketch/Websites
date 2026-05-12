@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nap Time — Student Wellness Advocacy</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0f1f3d; --navy-mid: #1a3158; --gold: #f5a623; --gold-light: #fde9bb;
+      --cream: #eef1f6; --text-dark: #1a1a1a; --text-muted: #4a5568;
+      --teal: #1D9E75; --teal-light: #d4eae2; --coral: #D85A30;
+      --section-alt: #e4e9f2; --section-light: #f0f3f8;
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+
+    nav {
+      background: var(--navy); padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 56px; position: sticky; top: 0; z-index: 100;
+    }
+    .nav-logo { font-family: 'DM Serif Display', serif; color: white; font-size: 1rem; letter-spacing: 0.03em; }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a {
+      color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.82rem;
+      font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: white; }
+    .nav-cta { background: var(--gold); color: var(--navy) !important; padding: 0.35rem 1rem; border-radius: 4px; font-weight: 500 !important; }
+
+    .hero { background: var(--navy); padding: 5rem 2rem 4rem; text-align: center; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 50% 120%, rgba(245,166,35,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-block; background: rgba(245,166,35,0.15); color: var(--gold);
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.35rem 1rem; border-radius: 2rem; margin-bottom: 1.5rem; border: 1px solid rgba(245,166,35,0.3);
+    }
+    .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2.2rem, 5vw, 3.4rem); color: white; line-height: 1.15; max-width: 720px; margin: 0 auto 1.25rem; }
+    .hero h1 em { color: var(--gold); font-style: italic; }
+    .hero p { font-size: 1.05rem; color: rgba(255,255,255,0.65); max-width: 520px; margin: 0 auto 2.5rem; line-height: 1.7; font-weight: 300; }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: var(--gold); color: var(--navy); padding: 0.75rem 1.75rem; border-radius: 4px; font-weight: 500; font-size: 0.95rem; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: opacity 0.2s; }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-outline { background: transparent; color: white; padding: 0.75rem 1.75rem; border-radius: 4px; font-weight: 400; font-size: 0.95rem; border: 1px solid rgba(255,255,255,0.3); cursor: pointer; font-family: 'DM Sans', sans-serif; transition: border-color 0.2s; }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.7); }
+
+    .stat-bar { background: var(--navy-mid); padding: 1.5rem 2rem; display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .stat-item { text-align: center; }
+    .stat-item .num { font-family: 'DM Serif Display', serif; font-size: 1.9rem; color: var(--gold); display: block; }
+    .stat-item .label { font-size: 0.78rem; color: rgba(255,255,255,0.55); letter-spacing: 0.05em; text-transform: uppercase; }
+
+    section { padding: 4rem 2rem; max-width: 100%; margin: 0 auto; }
+    section > *:not(.problem-grid):not(.benefits-grid):not(.objections):not(.companies) { max-width: 860px; margin-left: auto; margin-right: auto; display: block; }
+    .problem-grid, .benefits-grid, .objections, .companies { max-width: 860px; margin-left: auto; margin-right: auto; }
+    .section-label { font-size: 0.73rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.6rem; }
+    .section-title { font-family: 'DM Serif Display', serif; font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.2; margin-bottom: 1rem; color: var(--navy); }
+    .section-body { font-size: 1rem; color: var(--text-muted); line-height: 1.8; max-width: 780px; }
+
+    .problem-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 2.5rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .prob-card { background: #dce6f5; border-radius: 8px; padding: 1.5rem; border-left: 3px solid var(--coral); }
+    .prob-card h3 { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.5rem; color: #0a1628; }
+    .prob-card p { font-size: 0.85rem; color: #1e2f45; line-height: 1.6; }
+
+    .science-section { background: var(--navy); color: white; padding: 4rem 2rem; }
+    .science-inner { max-width: 860px; margin: 0 auto; }
+    .science-section .section-label { color: var(--gold); }
+    .science-section .section-title { color: white; }
+    .science-section .section-body { color: rgba(255,255,255,0.65); }
+
+    .timeline { margin-top: 2.5rem; position: relative; padding-left: 2rem; }
+    .timeline::before { display: none; }
+    .tl-item { position: relative; margin-bottom: 2rem; padding-left: 1rem; }
+    .tl-item::before { content: ''; position: absolute; left: -2rem; top: 0.4rem; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
+    .tl-time { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 0.3rem; }
+    .tl-title { font-size: 0.95rem; font-weight: 500; color: white; margin-bottom: 0.3rem; }
+    .tl-body { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+    .example-box {
+      background: rgba(245,166,35,0.1); border: 1px solid rgba(245,166,35,0.3);
+      border-radius: 8px; padding: 1.5rem; margin-top: 2.5rem;
+    }
+    .example-box .ex-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 0.5rem; }
+    .example-box h3 { font-size: 1rem; font-weight: 500; color: white; margin-bottom: 0.5rem; }
+    .example-box p { font-size: 0.87rem; color: rgba(255,255,255,0.6); line-height: 1.7; }
+
+    .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+    .ben-card { background: #d8eae2; border-radius: 8px; padding: 1.25rem; text-align: center; }
+    .ben-card .icon { font-size: 1.6rem; margin-bottom: 0.6rem; display: block; color: var(--teal); }
+    .ben-card h3 { font-size: 0.9rem; font-weight: 500; color: #0a1628; margin-bottom: 0.3rem; }
+    .ben-card p { font-size: 0.8rem; color: #1a4d38; line-height: 1.5; }
+
+    .objections { margin-top: 2.5rem; }
+    .obj-item { border-bottom: 1px solid #8a9db8; padding: 1.25rem 0; }
+    .obj-header { display: flex; align-items: flex-start; gap: 0.75rem; cursor: pointer; user-select: none; }
+    .obj-q { font-size: 0.95rem; font-weight: 500; color: var(--navy); flex: 1; line-height: 1.5; }
+    .obj-toggle { font-size: 1.3rem; color: var(--teal); min-width: 22px; text-align: center; line-height: 1; transition: transform 0.25s; }
+    .obj-toggle.open { transform: rotate(45deg); }
+    .obj-answer { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; margin-top: 0; max-height: 0; overflow: hidden; transition: max-height 0.35s ease, margin-top 0.2s; }
+    .obj-answer.open { max-height: 220px; margin-top: 0.75rem; }
+
+    .companies { display: flex; gap: 1.25rem; flex-wrap: wrap; margin-top: 2rem; align-items: center; }
+    .company-pill { background: #dce6f5; border: 1px solid #8a9db8; border-radius: 2rem; padding: 0.45rem 1.1rem; font-size: 0.85rem; font-weight: 500; color: #0a1628; }
+    hr.divider { border: none; border-top: 1px solid #8a9db8; margin: 0; }
+
+    .cta-section { background: var(--gold-light); border-radius: 12px; padding: 3rem 2rem; text-align: center; margin: 2rem auto 4rem; max-width: 860px; }
+    .cta-section h2 { font-family: 'DM Serif Display', serif; font-size: 1.9rem; color: var(--navy); margin-bottom: 0.75rem; line-height: 1.2; }
+    .cta-section p { font-size: 0.95rem; color: #5a4000; margin-bottom: 1.75rem; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+    .cta-btn { background: var(--navy); color: white; padding: 0.8rem 2rem; border-radius: 4px; font-weight: 500; font-size: 0.95rem; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+
+    #problem { background: #b8c4d6; }
+    #howto { background: #a8b8ce; }
+    #faq { background: #b8c4d6; }
+    .sources { background: #a8b8ce; max-width: 100%; padding: 0 calc((100% - 820px) / 2) 3rem; border-top: 1px solid #8a9db8; }
+    .sources h4 { font-size: 0.73rem; letter-spacing: 0.1em; text-transform: uppercase; color: #2a3a52; margin-bottom: 0.75rem; margin-top: 2rem; }
+    .sources p { font-size: 0.78rem; color: #3a4d66; line-height: 1.9; }
+
+    #problem .section-title, #howto .section-title, #faq .section-title { color: #0a1628; }
+    #problem .section-label, #howto .section-label, #faq .section-label { color: #0d6b50; }
+    #problem .section-body, #howto .section-body, #faq .section-body { color: #1e2f45; }
+    #problem .obj-q, #faq .obj-q { color: #0a1628; }
+    #problem .obj-answer, #faq .obj-answer { color: #1e2f45; }
+
+    footer { background: var(--navy); color: rgba(255,255,255,0.5); text-align: center; font-size: 0.78rem; padding: 1.5rem 2rem; line-height: 1.6; }
+    footer strong { color: white; }
+    hr.divider { border: none; border-top: 1px solid #c8d0de; margin: 0; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    .hero > * { animation: fadeUp 0.55s ease both; }
+    .hero-tag { animation-delay: 0.05s; }
+    .hero h1 { animation-delay: 0.15s; }
+    .hero p { animation-delay: 0.25s; }
+    .hero-btns { animation-delay: 0.35s; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Nap <span>Time</span></div>
+  <div class="nav-links">
+    <a onclick="document.getElementById('science').scrollIntoView({behavior:'smooth'})">The Science</a>
+    <a onclick="document.getElementById('howto').scrollIntoView({behavior:'smooth'})">How It Works</a>
+    <a onclick="document.getElementById('faq').scrollIntoView({behavior:'smooth'})">FAQs</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Student Wellness Advocacy</div>
+  <h1>Your college has a <em>sleep problem.</em><br>It's not your fault. But it is fixable.</h1>
+  <p>Most campuses are engineered for exhaustion. Back-to-back classes, no real breaks, early mornings. A structured nap program costs almost nothing and the evidence says it changes everything.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.getElementById('science').scrollIntoView({behavior:'smooth'})">See the evidence</button>
+  </div>
+</div>
+
+<div class="stat-bar">
+  <div class="stat-item"><span class="num">73%</span><span class="label">of college students are sleep-deprived</span></div>
+  <div class="stat-item"><span class="num">10–30 min</span><span class="label">is enough to restore cognition</span></div>
+  <div class="stat-item"><span class="num">0.24 GPA</span><span class="label">points lost per hour of lost sleep</span></div>
+  <div class="stat-item"><span class="num">~$0</span><span class="label">cost of a quiet room between classes</span></div>
+</div>
+
+<section id="problem">
+  <div class="section-label">The Problem</div>
+  <h2 class="section-title">Sleep deprivation isn't a lifestyle choice. It's a structural failure.</h2>
+  <p class="section-body">Colleges design schedules for credits and classrooms not for the brain doing the learning. Early classes, back-to-back lectures, and evening commitments push sleep further and further down the priority list. The result isn't toughness. It's underperformance.</p>
+  <div class="problem-grid">
+    <div class="prob-card">
+      <h3>Memory &amp; Retention</h3>
+      <p>Sleep is when the brain consolidates learning. Without it, studying becomes a treadmill the more hours put in, the less actually sticks.</p>
+    </div>
+    <div class="prob-card">
+      <h3>GPA Impact</h3>
+      <p>The American Academy of Sleep Medicine links sleep deprivation directly to lower GPA, reduced concentration, and impaired academic performance.</p>
+    </div>
+    <div class="prob-card">
+      <h3>Mental Health</h3>
+      <p>Chronic exhaustion amplifies stress and anxiety making an already high-pressure environment even harder to navigate.</p>
+    </div>
+    <div class="prob-card">
+      <h3>Retention &amp; Dropout Risk</h3>
+      <p>Sleep-deprived students are more likely to withdraw from courses or drop out entirely taking tuition revenue with them.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<div class="science-section" id="science">
+  <div class="science-inner">
+    <div class="section-label">The Science</div>
+    <h2 class="section-title" style="color:white;">What happens when you nap — minute by minute</h2>
+    <p class="section-body">Research from the American Psychological Association confirms that brief naps of 10–30 minutes significantly restore cognition, mood, and performance. Here's the optimal window:</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">Minutes 0–5</div>
+        <div class="tl-title">Heart rate slows, stress hormones drop</div>
+        <div class="tl-body">The body begins transitioning into light sleep. Cortisol the stress hormone starts to decrease almost immediately.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">Minutes 5–30</div>
+        <div class="tl-title">Stage 2 sleep — the sweet spot</div>
+        <div class="tl-body">The brain produces sleep spindles tied to memory consolidation and motor learning. This is the ideal window: you wake up refreshed, not groggy.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">Minutes 30+</div>
+        <div class="tl-title">Still beneficial BUT time it carefully</div>
+        <div class="tl-body">Harvard Health notes that naps beyond 30 minutes risk sleep inertia the groggy, disoriented feeling that defeats the purpose. A structured campus program keeps naps in the safe window.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">After a 30-minute nap</div>
+        <div class="tl-title">Sharper focus, better mood, stronger creativity</div>
+        <div class="tl-body">Sleepopolis research connects regular napping to improved emotional regulation, reduced stress, and stronger creativity — all of which feed directly into academic performance.</div>
+      </div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">Already working — a real example</div>
+      <h3>NYIT's built-in two-hour free period</h3>
+      <p>New York Institute of Technology structures a two-hour break into the daily schedule for all students. It's a simple scheduling decision with an outsized impact on student wellness. If NYIT can do it, so can your institution.</p>
+    </div>
+  </div>
+</div>
+
+<section id="howto">
+  <div class="section-label">What a program actually looks like</div>
+  <h2 class="section-title">It doesn't have to be complicated.</h2>
+  <p class="section-body">A campus nap program doesn't require a renovation budget. It requires intention. A quiet room, a posted schedule.</p>
+  <div class="benefits-grid">
+    <div class="ben-card">
+      <i class="ti ti-moon icon" aria-hidden="true"></i>
+      <h3>A designated quiet room</h3>
+      <p>Repurpose an underused lounge between 12pm–2pm for structured rest. Lights down, phones silenced.</p>
+    </div>
+    <div class="ben-card">
+      <i class="ti ti-clock icon" aria-hidden="true"></i>
+      <h3>30-minute sessions</h3>
+      <p>Structured timing avoids grogginess and circadian disruption. The alarm does the work.</p>
+    </div>
+    <div class="ben-card">
+      <i class="ti ti-calendar icon" aria-hidden="true"></i>
+      <h3>Built into the gap</h3>
+      <p>Work with existing breaks between course blocks no schedule overhaul required.</p>
+    </div>
+    <div class="ben-card">
+      <i class="ti ti-heart icon" aria-hidden="true"></i>
+      <h3>Voluntary, like the gym</h3>
+      <p>Nobody claims the campus gym forces exercise. A sleep room is a resource not a requirement.</p>
+    </div>
+  </div>
+
+  <p style="margin-top:2.5rem; font-size:0.9rem; color:#1e2f45; line-height:1.7;">Some of the corporate world has already figured this out. Companies like <strong>Google, Nike, and Ben &amp; Jerry's</strong> have installed nap rooms in their offices. The idea that rest is unprofessional is a myth.</p>
+  <div class="companies" style="justify-content:center;">
+    <div class="company-pill">Google</div>
+    <div class="company-pill">Nike</div>
+    <div class="company-pill">Ben &amp; Jerry's</div>
+    <div class="company-pill">NASA</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="faq">
+  <div class="section-label">Common objections</div>
+  <h2 class="section-title">We've heard the pushback. Here are the answers.</h2>
+  <div class="objections">
+    <div class="obj-item">
+      <div class="obj-header" onclick="toggleObj(this)">
+        <span class="obj-q">"Won't napping mess up nighttime sleep?"</span>
+        <span class="obj-toggle">+</span>
+      </div>
+      <div class="obj-answer">Harvard Health confirms that sleep problems from napping are almost always linked to naps exceeding 30 minutes or naps taken late in the day. A structured program 30 minutes, before 2pm sidesteps both issues entirely. Done correctly, a nap program supports the circadian rhythm, not disrupts it.</div>
+    </div>
+    <div class="obj-item">
+      <div class="obj-header" onclick="toggleObj(this)">
+        <span class="obj-q">"Students are adults. They should manage their own time."</span>
+        <span class="obj-toggle">+</span>
+      </div>
+      <div class="obj-answer">Exactly which is why this is completely optional. Colleges already structure student time through mandatory attendance, advising sessions, and exam schedules. Offering a rest resource doesn't restrict autonomy; it expands it. The student who doesn't need it loses nothing. The student who desperately does gains everything.</div>
+    </div>
+    <div class="obj-item">
+      <div class="obj-header" onclick="toggleObj(this)">
+        <span class="obj-q">"This coddles students and doesn't prepare them for the real world."</span>
+        <span class="obj-toggle">+</span>
+      </div>
+      <div class="obj-answer">Sleep-deprived workers are slower, less accurate, and more volatile. That's not toughness it's a handicap. The American Academy of Sleep Medicine is clear: inadequate sleep undermines the cognitive functions that professional performance actually demands. Top employers have already figured this out. The real question is why academia is still passing down the mythology of exhaustion as discipline.</div>
+    </div>
+    <div class="obj-item">
+      <div class="obj-header" onclick="toggleObj(this)">
+        <span class="obj-q">"Isn't this too expensive to implement?"</span>
+        <span class="obj-toggle">+</span>
+      </div>
+      <div class="obj-answer">A quiet room, better furniture, and a posted schedule. That's the floor. Meanwhile, sleep-deprived students withdraw from courses, fail exams, and drop out taking tuition with them. Retention is the most pressing financial challenge facing institutions today. Sleep is the most overlooked driver of it. The math is not subtle.</div>
+    </div>
+  </div>
+</section>
+
+<div class="sources">
+  <h4>Sources</h4>
+  <p>
+    Kingshott, Ruth. "Importance of Sleep &amp; Effects of Sleep Deprivation on College Students." American Academy of Sleep Medicine, 2024. ·
+    Weir, Kirsten. "The Science of Naps." Monitor on Psychology, APA, 2016. ·
+    "14 Benefits of Napping for College Students." Sleepopolis, 2023. ·
+    Bilodeau, Kelly. "Is Your Daily Nap Doing More Harm than Good?" Harvard Health, 2023. ·
+    Hess, Frederick M. "What Do College Students Do All Day?" Manhattan Institute, 2025. ·
+    Zevorich, Ariel. "College Students Need Naps." The Belltower, Mt. Aloysius College.
+  </p>
+</div>
+
+<footer>
+  <strong>Nap Time.</strong> A student advocacy resource. Built on research, not vibes.<br>
+  Share this with your student government, wellness office, or that one professor who schedules 8am classes.
+</footer>
+
+<script>
+  function toggleObj(header) {
+    const toggle = header.querySelector('.obj-toggle');
+    const answer = header.nextElementSibling;
+    const isOpen = answer.classList.contains('open');
+    document.querySelectorAll('.obj-answer.open').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.obj-toggle.open').forEach(t => t.classList.remove('open'));
+    if (!isOpen) { answer.classList.add('open'); toggle.classList.add('open'); }
+  }
+</script>
+
+</body>
+</html>
